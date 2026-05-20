@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Выберите свою точку | Все магазины</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f5f9;
+            color: #1e2a3a;
+            padding: 24px 20px 60px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: #4a627a;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .stats-badge {
+            display: inline-block;
+            background: #e6f0f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e5a7a;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 56px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            padding: 8px 8px 8px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 32px;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-section:focus-within {
+            box-shadow: 0 12px 28px rgba(0, 82, 120, 0.15);
+            border: 1px solid #cbdde9;
+        }
+
+        .search-icon {
+            font-size: 1.4rem;
+            color: #5f7f9e;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 14px 0;
+            font-size: 1rem;
+            background: transparent;
+            outline: none;
+            font-weight: 500;
+            color: #0b2b3f;
+        }
+
+        .search-input::placeholder {
+            color: #8aa0b5;
+            font-weight: normal;
+        }
+
+        .results-counter {
+            background: #eef2f8;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c5a7a;
+            white-space: nowrap;
+        }
+
+        .clear-search {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 40px;
+            transition: background 0.2s;
+            color: #7f8fa4;
+        }
+
+        .clear-search:hover {
+            background: #e4ebf2;
+            color: #1e4663;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 28px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf2;
+            overflow: hidden;
+        }
+
+        .location-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbdde9;
+            background: #ffffff;
+        }
+
+        .card-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            text-decoration: none;
+            color: #1f3b4c;
+            font-weight: 500;
+            font-size: 0.95rem;
+            line-height: 1.35;
+            transition: background 0.15s;
+            background: white;
+            border-radius: 28px;
+        }
+
+        .card-link:hover {
+            background: #f8fbfe;
+        }
+
+        .marker-icon {
+            font-size: 1.7rem;
+            flex-shrink: 0;
+            background: #eef3fc;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            color: #2a6b9e;
+        }
+
+        .address-text {
+            flex: 1;
+            word-break: break-word;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .arrow-symbol {
+            font-size: 1.2rem;
+            opacity: 0.6;
+            transition: opacity 0.2s, transform 0.1s;
+            flex-shrink: 0;
+        }
+
+        .location-card:hover .arrow-symbol {
+            opacity: 1;
+            transform: translateX(3px);
+            color: #0077b6;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: #ffffffcc;
+            border-radius: 48px;
+            margin-top: 20px;
+            color: #5f748b;
+            font-size: 1.1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .no-results span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #7a8f9f;
+            border-top: 1px solid #dce5ec;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 40px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-section {
+                padding: 4px 4px 4px 18px;
+            }
+            .card-link {
+                padding: 12px 16px;
+            }
+            .marker-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📍 Выберите свою точку</h1>
+        <div class="sub">Все магазины в одном месте — нажмите на адрес для перехода</div>
+        <div class="stats-badge" id="totalStats">Загрузка...</div>
+    </div>
+
+    <div class="search-section">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по городу, улице, области... Например: Москва, Казань, Краснодар" autocomplete="off">
+        <div id="counter" class="results-counter">Все точки</div>
+        <button id="clearSearchBtn" class="clear-search" aria-label="Сбросить поиск">✕</button>
+    </div>
+
+    <div id="buttonsContainer" class="buttons-grid">
+        <div class="no-results">✨ Загрузка данных...</div>
+    </div>
+    <footer>⚡ Все ссылки ведут на официальный ресурс Optimum • Данные актуальны</footer>
+</div>
+
+<script>
+    // ============================================================
+    // ПОЛНЫЙ СПИСОК АДРЕСОВ (ВСЕ ТОЧКИ ИЗ EXCEL, кроме #N/A)
+    // Извлечено из файла "итс анкеты лендинг.xlsx" — 304 валидные записи
+    // ============================================================
+    const allPoints = [
+        { address: "Ростовская обл., Азов, Маяковского переулок, 77", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1688&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Астраханская обл, Астрахань г, Вокзальная пл, 13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1479&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл, Балашиха, Энтузиастов ш., 80", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1542&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Белгородская обл, Белгород,8 Марта ул,25Б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1593&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Белгородская обл, Белгород,Магистральная ул.,2В", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1157&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Белгородская обл, Белгород,Макаренко ул,32А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1161&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Белгородская обл., Белгород, Пирогова улица, 45", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1640&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Брянская обл, Брянск, ул.Бежицкая, д.1/5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=842&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Брянская обл, Брянск, ул.Молодой Гвардии, д.60А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=846&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Брянская обл, Брянск, ул.Ново-Советская, д.116/51", url: "optimum://external?ServerID=74&ProjectID=8&PointID=847&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Брянская обл., Брянск, Литейная улица, 68к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1170&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Брянская обл, Брянск, Московский проспект, 1д", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1561&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл., Бугры п., 117-й км КАД, 13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1464&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл., Бугры п., Южная ул. стр. 5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1512&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Великий Новгород г, Кочетова ул, дом № 20", url: "optimum://external?ServerID=74&ProjectID=8&PointID=815&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл., Видное, Солнечный микрорайон, 10", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1190&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Внуковское п., Лётчика Ульянина улица, 5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1187&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "400074 Волгоградская обл. Волгоград Циолковского ул 35", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1375&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Волгоградская обл, Волгоград, пр.-т Университетский, д.105", url: "optimum://external?ServerID=74&ProjectID=8&PointID=292&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Волгоградская обл, Волгоград г, Космонавтов ул, 30", url: "optimum://external?ServerID=74&ProjectID=8&PointID=103&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Волгоградская обл., Волгоград, Историческая улица, 164", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1066&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Воронежская обл, Воронеж, Домостроителей ул., 24 лит.1а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1524&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Геленджик, Просторная улица, 26", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1649&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл., Домодедово, Краснодарская улица, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1175&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл, Домодедово, Кирова ул., стр. 28", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1543&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл., Жуковский, Гагарина улица, 60а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=642&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ивановская обл., Иваново, Куконковых улица, 141", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1467&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ивановская обл, Иваново, пр. Строителей д. 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1495&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ивановская обл, Иваново,К.Маркса ул., д. 3, корп. А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1494&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ижевск г. Камбарская ул., д. 110", url: "optimum://external?ServerID=74&ProjectID=8&PointID=819&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Удмуртия, Ижевск, Баранова ул., 87", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1547&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Удмуртия, Ижевск, Ворошилова ул 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1645&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Удмуртия, Ижевск, Степана Разина ул 48", url: "optimum://external?ServerID=74&ProjectID=8&PointID=25&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Удмуртская Республика, Ижевск, 50-летия ВЛКСМ улица, 40", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1632&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Иркутская обл, Иркутск г, Сергеева ул, 3/5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1383&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "4067 ССИВ РТ, г Казань, ул Азата Аббасова, зд. 6", url: "optimum://external?ServerID=74&ProjectID=8&PointID=90&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "4075 ССИВ г. Казань, ул. Аббасова д.19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=91&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "420102 Республика Татарстан Казань Серова ул 48 к.2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=983&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Казань г. Адоратского ул. 21А,2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=814&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Казань г. ул. Павлюхина зд.91", url: "optimum://external?ServerID=74&ProjectID=8&PointID=820&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Декабристов улица, 162", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1124&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Копылова ул., 1 Б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=514&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Маршала Чуйкова улица, 58а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1222&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Мулланура Вахитова улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1062&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Тихорецкая улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1063&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Фатыха Амирхана улица, 51в", url: "optimum://external?ServerID=74&ProjectID=8&PointID=16&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Казань, Ямашева проспект, 46\\33", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1468&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Калужская обл, Калуга Грабцевское ш. 59", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1507&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Волгоградская обл., Камышин, 5-й мкр., 48б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1682&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Костромская обл., Караваево п., Красносельское шоссе, 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1699&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кемеровская обл, Кемерово, Кузнецкий пр.,33", url: "optimum://external?ServerID=74&ProjectID=8&PointID=297&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кемеровская обл, Кемерово, Волгоградская, 58", url: "optimum://external?ServerID=74&ProjectID=8&PointID=34&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл, Кингисепп, Крикковское шоссе, 69", url: "optimum://external?ServerID=74&ProjectID=8&PointID=719&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кировская обл., Киров, Московская улица, 205", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1079&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кировская обл, г. Киров, ул. Некрасова, 38", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1672&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кировская обл, Киров, Московская ул 135", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1281&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кировская обл, Киров, Розы Люксембург ул.,56", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1140&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кировская обл, Киров, Свердлова улица, 26", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1280&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Кореновск, Фрунзе улица, 180", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1681&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Костромская обл, Костромской р-н, Кострома г, Давыдовский-3 мкр, 11", url: "optimum://external?ServerID=74&ProjectID=8&PointID=867&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл, Москва, Новорижское шоссе, 22й км, д.1, корпус 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=653&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Краснодар г, Минская ул, 120/8", url: "optimum://external?ServerID=74&ProjectID=8&PointID=79&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Краснодар, Крылатая ул., 2а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1527&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск г, 9 Мая ул, 62", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1386&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск г, 9 Мая ул, 77", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1483&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск г, Сибирский пер, 5а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1482&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Вильского, 16г", url: "optimum://external?ServerID=74&ProjectID=8&PointID=96&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Водопьянова улица, 12", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1235&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Калинина, 18", url: "optimum://external?ServerID=74&ProjectID=8&PointID=95&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Курчатова, 15 б,", url: "optimum://external?ServerID=74&ProjectID=8&PointID=94&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Норильская, 1а помещение 93", url: "optimum://external?ServerID=74&ProjectID=8&PointID=92&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Норильская, 4Е", url: "optimum://external?ServerID=74&ProjectID=8&PointID=93&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Чернышевского улица, 71", url: "optimum://external?ServerID=74&ProjectID=8&PointID=35&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Красноярский край, Красноярск, Ястынская ул., 19д", url: "optimum://external?ServerID=74&ProjectID=8&PointID=28&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Крымск, Троицкая улица, 121", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1680&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Курская обл., Курск, Карла Маркса улица, 85", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1526&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл., Ликино д., 35-й км Минского шоссе, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1576&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Дмитровское шоссе, 165б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=732&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Маршала Прошлякова улица, 14", url: "optimum://external?ServerID=74&ProjectID=8&PointID=734&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Мира проспект, 211к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=735&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Ленинградское шоссе, 71г", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1536&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Мира проспект, 211к2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1618&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, 84-й км МКАД, вл3стр1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1452&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Складочная ул., 1 стр. 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=738&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Ярославское ш., 54", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1546&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "125373 Москва Москва Героев Панфиловцев ул. 39 к.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=888&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "125459 Москва Москва Туристкая ул. 8", url: "optimum://external?ServerID=74&ProjectID=8&PointID=940&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "125459 Москва Москва Фабрициуса ул 35 к.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1088&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "125480 Москва Москва Героев Панфиловцев ул. 16 к.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=887&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва г, Героев Панфиловцев ул, 7", url: "optimum://external?ServerID=74&ProjectID=8&PointID=587&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Сходненская улица, 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1186&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Фабрициуса улица, 22к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=467&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Фомичёвой улица, 13 к 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1237&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Фомичёвой улица, 8стр2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=944&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "117042 Москва Москва Горчакова ул. 11", url: "optimum://external?ServerID=74&ProjectID=8&PointID=891&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "117042 г. Москва г.Москва Южнобутовская ул. 29", url: "optimum://external?ServerID=74&ProjectID=8&PointID=949&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "123592 Москва Москва Куликовская ул. 9", url: "optimum://external?ServerID=74&ProjectID=8&PointID=906&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "г.Москва, ул.Грина, д.1Г", url: "optimum://external?ServerID=74&ProjectID=8&PointID=893&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "г.Москва, Литовский б-р, д.44", url: "optimum://external?ServerID=74&ProjectID=8&PointID=909&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Адмирала Лазарева улица, 24", url: "optimum://external?ServerID=74&ProjectID=8&PointID=747&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Адмирала Лазарева улица, 40", url: "optimum://external?ServerID=74&ProjectID=8&PointID=575&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Адмирала Ушакова бульвар, 7", url: "optimum://external?ServerID=74&ProjectID=8&PointID=364&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Грина улица, 7", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1208&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Дмитрия Донского бульвар, 16", url: "optimum://external?ServerID=74&ProjectID=8&PointID=894&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва г, Тульская Б. ул, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=466&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Адмирала Лазарева улица, 52", url: "optimum://external?ServerID=74&ProjectID=8&PointID=365&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва г, Тимирязевская ул, 2-3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=939&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, 9-я Северная линия, 19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1087&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Скобелевская улица, 24", url: "optimum://external?ServerID=74&ProjectID=8&PointID=355&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Скобелевская улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1330&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Старокачаловская улица, 1б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1179&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Заревый проезд, 14\\12", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1210&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, ул.Южнобутовская, д.97", url: "optimum://external?ServerID=74&ProjectID=8&PointID=950&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Керамический проезд, 51к2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1203&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Ленинградский проспект, 36", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1341&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва,Куликовская ул,1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1111&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Щербинка, Барышевская Роща улица, 20", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1334&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Милашенкова улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1181&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Плещеева улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1206&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Тишинская площадь, 1стр1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1192&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Судостроительная улица, 9", url: "optimum://external?ServerID=74&ProjectID=8&PointID=387&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "129345 Москва Москва Летчика Бабушкина ул. 39 корп.3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=907&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "5124 ССИВ Москва г, ул Лётчика Бабушкина, 37, к.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1342&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Алтуфьевское шоссе, 95", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1212&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва г, Молостовых ул., д 13 к 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=827&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Дорожная улица, 1к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=733&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Шоссейная улица, 2б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=739&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Набережные Челны, Автозаводской пр-т, д 62", url: "optimum://external?ServerID=74&ProjectID=8&PointID=684&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Татарстан, Республика Татарстан, Набережные Челны г, Набережночелнинский пр-кт, 13а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=152&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл, Нижний Новгород, ул. Деревообделочная, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1534&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл, Нижний Новгород г, Коминтерна ул, 11", url: "optimum://external?ServerID=74&ProjectID=8&PointID=953&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл, Нижний Новгород, Ореховская ул., 15 корп. 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1548&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл., Нижний Новгород, Мещерский бульвар, 3а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1538&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл., Нижний Новгород, Нартова улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=13&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Нижегородская обл., Нижний Новгород, Цветочная улица, 12п2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=954&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Кемеровская обл., Новокузнецк, Кондомское шоссе, 19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=33&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл., Новомосковск, Мира улица, 11г", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1696&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Новороссийск, Анапское шоссе, 2/Советов 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1610&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Фрунзе улица, 238", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1017&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирск г. Пархоменко ул. 90/1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=816&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл, Новосибирск, ул. Кирзаводская, 1А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=31&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл, Новосибирск,ул. Петухова, 73", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1501&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Ватутина улица, 107", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1470&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Зорге улица, 219а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1351&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Зорге улица, 77а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1352&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Кирова улица, 225", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1350&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Никитина улица, 68", url: "optimum://external?ServerID=74&ProjectID=8&PointID=955&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Северный проезд, 3а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1573&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Спортивная улица, 23", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1364&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл., Новосибирск, Станиславского улица, 40\\1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1617&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Новочеркасск, Ермака проспект, 44", url: "optimum://external?ServerID=74&ProjectID=8&PointID=803&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Калужская обл, Обнинск, пр. Карла Маркса, 45", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1497&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Омская обл, Омск, Энтузиастов, 2/1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1075&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Омская обл, Омск г, 10 лет Октября ул, 190", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1405&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Омская обл., Омск, Академика Королёва проспект, 15к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1578&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Омская обл., Омск, Заозёрная улица, 24", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1607&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Омская обл., Омск, Химиков улица, 30", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1603&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Орловская обл, Орел, Московское шоссе,56", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1503&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Орловская обл., Орёл, Раздольная улица, 31", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1114&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл., Оренбург, Победы проспект, 155", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1521&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл, Оренбург Нежинское ш. 2А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=38&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл, Оренбург г, Загородное ш, 36, к 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=132&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл, Оренбург г, Салмышская ул, 71", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1486&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл, Оренбург ул. Терешковой, 134 / ул. Рокоссовского 2.", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1029&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл., Оренбург, Новая улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1664&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Оренбургская обл., Оренбург, Салмышская улица, 41", url: "optimum://external?ServerID=74&ProjectID=8&PointID=47&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл, Ленинский р-н, Осиновая Гора, мкр Левобережный, д.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1533&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Выборгское ш 216", url: "optimum://external?ServerID=74&ProjectID=8&PointID=280&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пензенская обл., Пенза, Строителей проспект, 1в", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1660&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пензенская обл, Пенза, Антонова ул., 18В", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1523&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пензенская обл., Засечное с., Звёздная улица, 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1120&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "614007 Пермский край Пермь Революции ул 3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1407&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь г, Парковый пр-кт, 66", url: "optimum://external?ServerID=74&ProjectID=8&PointID=45&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Космонавтов шоссе, 393", url: "optimum://external?ServerID=74&ProjectID=8&PointID=48&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Уральская улица, 85", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1601&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Целинная улица, 51", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1408&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь,Нефтяников ул,37АА", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1590&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Карелия, Петрозаводск, ул.Ленинградская, д.13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=27&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл., Коледино д., 42-й км Симферопольского шоссе, вл1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=741&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Псковская обл, Псков Рижский пр., д.96Б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=290&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Псковская обл., Псков, Труда улица, 37а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=662&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл, Ростов-на-Дону, 40-летия Победы пр-кт, 340", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1528&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл, Ростов-на-Дону, пр-кт Михаила Нагибина, д. 17", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1511&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл, Ростов-на-Дону, Штахановского ул,16", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1263&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, 40-летия Победы проспект, 63к4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1410&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Вятская улица, 63в", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1275&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Королёва проспект, 10\\4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1614&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Королёва проспект, 1в\\1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1575&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Королёва проспект, 22г", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1323&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Лелюшенко улица, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=965&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Обсерваторная улица, 13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1473&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Омская улица, 2к", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1476&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Ростов-на-Дону, Туполева улица, 11а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1586&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань 12-ый Район ул. 131 лента", url: "optimum://external?ServerID=74&ProjectID=8&PointID=545&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань Солотчинское ш. 11 пом Н1 лента", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1506&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань ул 9 Линия дом 18", url: "optimum://external?ServerID=74&ProjectID=8&PointID=133&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань, Татарская д.69", url: "optimum://external?ServerID=74&ProjectID=8&PointID=453&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань, ул.Березовая, д.1, стр.2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=134&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл, Рязань, ул.Гоголя, д.40", url: "optimum://external?ServerID=74&ProjectID=8&PointID=135&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл., Рязань, Московское шоссе, 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1539&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Рязанская обл., Рязань, Московское шоссе, 65а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1689&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл, Самара Аэродромная ул. 47 корп.А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1570&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл., Самара, Чернореченская улица, 38", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1598&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл., Самара, Кирова проспект, 308", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1417&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "443098 Самарская обл. Самара Карла Маркса пр-кт 491", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1416&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "443076 Самарская обл. Самара Аэродромная ул 107", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1412&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл, Самара Красноармейская ул. 131", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1113&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл. Самара Антонова-Овсеенко ул. 3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1092&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл., Самара, Дыбенко улица, 30", url: "optimum://external?ServerID=74&ProjectID=8&PointID=7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Самарская обл., Самара, Южное шоссе, 5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1060&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург г., Лыжный пер., д.1, стр.1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=826&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Бухарестская, д.69", url: "optimum://external?ServerID=74&ProjectID=8&PointID=278&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург Брантовская дор. 3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=301&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Мурманское шоссе, 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=248&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Пискаревский пр 59А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=288&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "2303 ССИВ СПб г, ул Дыбенко, д.7,к.4,с1 ч. пом.1Н", url: "optimum://external?ServerID=74&ProjectID=8&PointID=778&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл, Санкт-Петербург, Главная ул. 60 лит А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1514&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт Петербург, Калужский пер.,д.7, лит. А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=320&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург наб.Обводного кан., д.118 кор.7 лит.А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=629&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Большая Пороховская улица, 50", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1432&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Боровая улица, 47", url: "optimum://external?ServerID=74&ProjectID=8&PointID=247&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Петергофское ш 98", url: "optimum://external?ServerID=74&ProjectID=8&PointID=283&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Торфяная дорога, 7а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=754&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, ул. Бабушкина,125", url: "optimum://external?ServerID=74&ProjectID=8&PointID=289&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, ул.Чернова, д.2, лит.Б, пом.1Н, 4Н, 7Н", url: "optimum://external?ServerID=74&ProjectID=8&PointID=526&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Уральская 29", url: "optimum://external?ServerID=74&ProjectID=8&PointID=287&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Санкт-Петербург, Санкт-Петербург, Шуваловский проспект,45", url: "optimum://external?ServerID=74&ProjectID=8&PointID=715&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Мордовия, Саранск, Волгоградская, 71", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1498&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Саратовская обл., Саратов, Аэропорт улица, 14", url: "optimum://external?ServerID=74&ProjectID=8&PointID=10&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл, Серпухов, 65 лет Победы бул., 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1537&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл., Сертолово, Дмитрия Кожемякина улица, 1к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=808&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ленинградская обл., Сланцы, Ленина улица, 27", url: "optimum://external?ServerID=74&ProjectID=8&PointID=807&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Смоленская обл, Смоленск г, 25 Сентября ул, 35А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=67&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Смоленская обл., Смоленск, Индустриальная улица, 2\\13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1671&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Смоленская обл., Смоленск, Кутузова улица, 54", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1118&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Сочи г, Новая Заря ул, 7", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1487&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Сочи, Приреченская улица, 2к5", url: "optimum://external?ServerID=74&ProjectID=8&PointID=443&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Сочи, Транспортная улица, 2а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1125&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ставропольский край, Ставрополь, Южный Обход улица, 13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1529&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Башкортостан, Стерлитамак, Ленина проспект, 2м", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1116&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "ХМАО, Сургут, 30 лет Победы , 50", url: "optimum://external?ServerID=74&ProjectID=8&PointID=56&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "ХМАО, Сургут, 30 лет Победы ул., 74", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1549&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "ХМАО, Сургут, 50 лет ВЛКСМ ул., 4/2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=55&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "ХМАО, Сургут, Мира ул., 15", url: "optimum://external?ServerID=74&ProjectID=8&PointID=53&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "ХМАО, Сургут, Югорский тракт, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1083&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ростовская обл., Таганрог, Сергея Шило улица, 249б\\19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=802&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл, Тобольск, 15 Микрорайон, стр.25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1496&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тобольск, 11-й мкр., 113", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1697&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Томская обл., Томск, Клюева улица, 44", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1119&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Туапсе, Гагарина улица, 3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1129&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Краснодарский край, Туапсе, Сочинская улица, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=724&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл, Тула, пр-т Ленина, д.135", url: "optimum://external?ServerID=74&ProjectID=8&PointID=530&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл, Тула, ул.9 Мая, д.3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=528&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл, Тула, ул.Руднева, д.57", url: "optimum://external?ServerID=74&ProjectID=8&PointID=156&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тульская обл., Тула, Максима Горького улица, 14а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=987&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл, Тюмень, Народная ул., 76", url: "optimum://external?ServerID=74&ProjectID=8&PointID=84&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Дмитрия Менделеева улица, 1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=81&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "г.Тюмень,Дмитрия Менделеева ул.,18", url: "optimum://external?ServerID=74&ProjectID=8&PointID=87&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Мельникайте улица, 141", url: "optimum://external?ServerID=74&ProjectID=8&PointID=318&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Николая Зелинского улица, 5\\3", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1359&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл, Тюмень Алебашевская ул, д. 19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=547&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл, Тюмень Тобольский тракт д. 101", url: "optimum://external?ServerID=74&ProjectID=8&PointID=546&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл, Тюмень г, Профсоюзная улица, 1к1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=50&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, 30 лет Победы улица, 104стр1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1362&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Линейная улица, 17\\12", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1297&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Максима Горького улица, 70", url: "optimum://external?ServerID=74&ProjectID=8&PointID=46&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Московский тракт, 118", url: "optimum://external?ServerID=74&ProjectID=8&PointID=49&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Тимофея Чаркова улица, 60", url: "optimum://external?ServerID=74&ProjectID=8&PointID=82&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Тюменская обл., Тюмень, Широтная улица, 61а\\1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1363&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ульяновская обл., Ульяновск, Московское шоссе, 94в", url: "optimum://external?ServerID=74&ProjectID=8&PointID=484&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Башкортостан, Уфа, Рубежная улица, 174", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1010&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Башкортостан, Уфа Бакалинская ул. 27", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1569&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Башкортостан, Уфа Бельская ул. 70", url: "optimum://external?ServerID=74&ProjectID=8&PointID=39&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Башкортостан, Уфа, Рубежная улица, 170", url: "optimum://external?ServerID=74&ProjectID=8&PointID=434&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Вологодская обл, Череповец пр. Шекснинский пр. д.2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1508&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Республика Карачаево-Черкесия, Черкесск Ленина ул. 387, Ж", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1510&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Саратовская обл, Энгельс Красноярская ул. 5 лит. Б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=543&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Ярославская обл, Ярославль г, Ленинградский пр-кт, 54", url: "optimum://external?ServerID=74&ProjectID=8&PointID=66&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл., Екатеринбург, Металлургов улица, 87", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1006&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл., Екатеринбург, Халтурина улица, 55", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1015&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл, Екатеринбург, Шварца, 15", url: "optimum://external?ServerID=74&ProjectID=8&PointID=233&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл, Екатеринбург,ул.Хрустальная 35а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=520&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл, Екатеринбург, Бабушкина ул, 2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=251&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл, Екатеринбург,ул.Маршала Жукова 13", url: "optimum://external?ServerID=74&ProjectID=8&PointID=203&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл., Екатеринбург, Советская улица, 6а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=456&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Свердловская обл., Екатеринбург, Владимира Высоцкого улица, 12", url: "optimum://external?ServerID=74&ProjectID=8&PointID=423&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Челябинская обл., Челябинск, Каслинская улица, 11", url: "optimum://external?ServerID=74&ProjectID=8&PointID=171&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Новосибирская обл, Новосибирск, Большевистская,52/1", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1502&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Вешняковская улица, 39д", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1225&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Вешняковская, 17а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1278&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Суздальская улица, 12б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=2&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Ташкентская улица, 19", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1220&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Ташкентская улица, 8", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1218&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Новокосинская улица, 14а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1183&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Москва, Москва, Первомайская улица, 42", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1189&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "109542 Москва Москва Рязанский пр-кт 64", url: "optimum://external?ServerID=74&ProjectID=8&PointID=935&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Московская обл, Балашиха, Пригородная ул., 90", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1541&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Уинская улица, 15а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=356&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "614022 Пермский край Пермь Декабристов пр-кт 20", url: "optimum://external?ServerID=74&ProjectID=8&PointID=957&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "614022 Пермский край Пермь Мира ул. 51", url: "optimum://external?ServerID=74&ProjectID=8&PointID=962&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "614095 Пермский край Пермь Мира ул 37", url: "optimum://external?ServerID=74&ProjectID=8&PointID=961&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Карпинского улица, 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1338&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Мира улица, 102", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1241&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Мира улица, 20", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1240&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь, Стахановская улица, 44", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1243&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Пермский край, Пермь,Архитектора Свиязева ул.,26А", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1135&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Владимирская обл., Владимир, Московское шоссе, 6б", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1572&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Владимирская обл., Владимир, Тракторная улица, 45а", url: "optimum://external?ServerID=74&ProjectID=8&PointID=69&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Владимирская обл, Владимир, Московское шоссе,2", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1027&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Липецкая обл, Липецк г, Катукова ул, 51", url: "optimum://external?ServerID=74&ProjectID=8&PointID=68&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Липецкая обл, Липецк г, Неделина ул, 4", url: "optimum://external?ServerID=74&ProjectID=8&PointID=1391&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" },
+        { address: "Курганская обл., Курган, 4-й мкр., 25", url: "optimum://external?ServerID=74&ProjectID=8&PointID=42&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" }
+    ];
+
+    // ========== UI логика ==========
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function getNoun(number, one, two, five) {
+        let n = Math.abs(number);
+        n %= 100;
+        if (n >= 5 && n <= 20) return five;
+        n %= 10;
+        if (n === 1) return one;
+        if (n >= 2 && n <= 4) return two;
+        return five;
+    }
+
+    function filterPoints(searchTerm) {
+        if (!searchTerm.trim()) return allPoints;
+        const term = searchTerm.trim().toLowerCase();
+        return allPoints.filter(p => p.address.toLowerCase().includes(term));
+    }
+
+    function renderPoints(pointsList) {
+        const container = document.getElementById('buttonsContainer');
+        const counterSpan = document.getElementById('counter');
+        const totalSpan = document.getElementById('totalStats');
+        
+        if (!pointsList.length) {
+            container.innerHTML = `<div class="no-results"><span>🏪</span> Ничего не найдено<br>Попробуйте изменить запрос или введите город/улицу</div>`;
+            counterSpan.innerText = '0 точек';
+            if (totalSpan) totalSpan.innerText = `Всего: ${allPoints.length} точек`;
+            return;
+        }
+        
+        const html = pointsList.map(point => `
+            <div class="location-card">
+                <a href="${point.url}" class="card-link" target="_blank" rel="noopener noreferrer">
+                    <div class="marker-icon">📍</div>
+                    <span class="address-text">${escapeHtml(point.address)}</span>
+                    <span class="arrow-symbol">➡️</span>
+                </a>
+            </div>
+        `).join('');
+        
+        container.innerHTML = html;
+        counterSpan.innerText = `${pointsList.length} ${getNoun(pointsList.length, 'точка', 'точки', 'точек')}`;
+        if (totalSpan) totalSpan.innerText = `Всего: ${allPoints.length} точек`;
+    }
+
+    // поиск и очистка
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    
+    function updateUI() {
+        const searchValue = searchInput.value;
+        const filtered = filterPoints(searchValue);
+        renderPoints(filtered);
+    }
+    
+    searchInput.addEventListener('input', updateUI);
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        updateUI();
+        searchInput.focus();
+    });
+    
+    // инициализация
+    renderPoints(allPoints);
+    document.getElementById('totalStats').innerText = `Всего: ${allPoints.length} точек`;
+</script>
+</body>
+</html>
